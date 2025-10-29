@@ -1,0 +1,112 @@
+Lab_03 Task no 2
+
+
+#include<iostream>
+int main()
+{ 
+	int marks{};
+	std::cout << "Enter your marks: ";
+	std::cin >> marks;
+	if (marks >= 70 && marks <= 100) {
+		std::cout << "Your Grade is A.";
+	}
+	else if (marks >= 60 && marks < 70) {
+		std::cout << "Your Grade is B+.";
+	}
+	else if (marks >= 50 && marks < 60) {
+		std::cout << "Your Grade is B.";
+	}
+	else if (marks >= 40 && marks < 50) {
+		std::cout << "Your Grade is C.";
+	}
+	else if (marks < 40 && marks >= 0) {
+		std::cout << "Your Grade is F.";
+	}
+	else { std::cout << "Invalid Input!"; }
+	return 0;
+}
+
+
+Task no 3:
+#include<iostream>
+int main()
+{
+	int productNumber{};
+	int quantity{};
+	std::cout << "Enter a product number (1-5): ";
+	std::cin >> productNumber;
+	std::cout << "Enter your purchased quantity: ";
+	std::cin >> quantity;
+	double rate{};
+	switch (productNumber)
+	{
+	case 1: rate = 2.98; break;
+	case 2: rate = 4.50; break;
+	case 3: rate = 9.98; break;
+	case 4: rate = 4.49; break;
+	case 5: rate = 6.87; break;
+	default: std::cout << "Invalid Input!" << '\n';
+		return 0;
+}
+	double totalAmmount = rate * quantity;
+    if (quantity >= 5) 
+{
+		totalAmmount = totalAmmount - (totalAmmount * 0.1);
+}
+	std::cout << "Final ammount to be paid by the customer is " << totalAmmount << " dollars." << '\n';
+    
+	return 0;
+}
+
+
+
+Task no 4
+
+#include<iostream>
+
+int main()
+{
+	int annualSales{};
+	double bonus{};
+	std::cout << "Enter Mary Kettleson's annual sales: $";
+	std::cin >> annualSales;
+	if (annualSales >= 1500)
+	{
+		bonus = annualSales * 0.02;
+    }
+	else
+	{
+		bonus = annualSales * 0.015;
+    }
+	std::cout << "Mary Kettleson's annual sales are: $" << annualSales << '\n';
+	std::cout << "Mary Kettleson's annual bonus is: $" << bonus << '\n';
+	return 0;
+}
+
+Task no 5
+
+int main()
+{
+	char character;
+	std::cout << "Enter a chracter: ";
+	std::cin >> character; // allowing  user to enter a character 
+	std::cout << '\n';
+	// Applying if else chain to print what type of chracter the user entered 
+	if (character >= 'a' && character <= 'a')
+	{
+		std::cout << character << " is a lowercase letter.\n ";
+    }
+	else if (character >= 'A' && character <= 'Z')
+	{
+		std::cout << character << " is Uppercase letter.\n";
+	}
+	else if (character >= '0' && character <= '9')
+	{
+		std::cout << character << " is a digit.\n";
+	}
+	else
+	{
+		std::cout << character << " is a speacial character.\n";
+	}
+	return 0; 
+}

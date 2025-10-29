@@ -1,0 +1,205 @@
+Task no 1:
+#include<iostream>
+#include<cmath>
+#include<iomanip> // For setting precision to 2
+// Function to calculate the monthly payment
+double calculatePayment(double loanAmount, double annualRate, int numofPayments = 12)
+{
+	if (loanAmount <= 0 || annualRate < 0 || numofPayments <= 0)
+	{
+		std::cout << "Invalid Input!.\n";
+		return 0;
+	}
+	double r = annualRate / (12 * 100); //Monthly interest
+	double p; // Monthly payment
+	// For zero interest
+	if (annualRate == 0)
+	{
+		return loanAmount / numofPayments;
+	}
+	// Applying the formula to calculate
+	p = (r*loanAmount) / (1 - pow(1 + r, -numofPayments));
+	return p;
+}
+
+int main()
+{
+	std::cout << "-----------------Loan Payment Calculator-----------------\n";
+	double x, y;
+	while (true) // Running while loop infinitely until user quits
+	{
+		int input;
+		std::cout << "\nEnter 1 to calculate or -1 to quit: ";
+		std::cin >> input;
+		if (input == -1)
+			break;
+		std::cout << "Enter the Loan Amount: ";
+		std::cin >> x;
+		std::cout << "Enter the Annual Interest Rate : %";
+		std::cin >> y;
+		std::cout << std::fixed << std::setprecision(2); // Setting precision of the final result to 2 decimal points
+		std::cout << "The payment to be paid is: Rs. " << calculatePayment(x, y) << "\n";
+	}
+	return 0;
+}
+
+Task 2: 
+#include<iostream>
+#include<conio.h>
+// Function to convert the temperature
+bool temperatureConverter(double &temp, bool celsiustoFahrenheit)
+{
+	// Handling extreme Temperatures
+	if (celsiustoFahrenheit && temp < -273.15)
+	{
+		std::cout << "Invalid Input! Temperature of Celsius is never lower than -273.15C\n";
+		return false;
+	}
+	else if (!celsiustoFahrenheit && temp < -459.67)
+	{
+		std::cout << "Invalid Input! Temperature of Fahrenheit is never lower than -459.67F\n";
+		return false;
+	}
+	// Converting Temperatures
+	if (celsiustoFahrenheit)
+	{
+		temp = temp * (9 /double (5)) + 32;
+	}
+	else
+	{
+		temp = (temp - 32) * (5 /double (9));
+	}
+	return true;
+}
+// Main function that will run
+int main()
+{
+	std::cout << "----------------Temperature Converter----------------\n";
+	double temp;
+	bool choice;
+	while (true) // Infinite loop keep converting until user quits
+	{	
+		int input;
+		std::cout << "Enter 1 to calculate temperature or -1 to quit: ";
+		std::cin >> input;
+		std::cout << '\n';
+		if (input == -1)
+			break;
+		std::cout << "Enter 1 to convert from Celsius to Fahrenheit or 0 to convert from Fahrenheit to Celsius: ";
+		std::cin >> choice;
+		std::cout << "Enter the Temperature: ";
+		std::cin >> temp; 
+		// if condition to skip converting the temperature
+		if (!temperatureConverter(temp, choice))
+			continue;
+		if (choice)
+		{
+			std::cout << "The Temperature in Fahrenheit is: " << temp << "F" << '\n';
+		}
+		else
+		{
+			std::cout << "The Temperature in Celsius is: " << temp << "C" << '\n';
+		}
+		std::cout << '\n';
+	}
+	_getch();
+	return 0;
+}
+
+Task 3:
+#include <iostream>
+#include <cmath>
+
+// Function to calculate the gravitational force
+inline int gravitationalForce(double &F, double &m1, double &m2, double &radius)
+{
+	// Handling edge cases for mass
+	if (m1 < 0 || m2 < 0)
+	{
+		std::cout << "Invalid Input! mass can never be less than zero." << '\n';
+		return 0;
+	}
+	// Handling edge case for radius
+	if (radius <= 0)
+	{
+		std::cout << "Invalid Input! radius can never be less than or equal to zero." << '\n';
+		return 0;
+	}
+
+	// Intializing Gravitational constant
+	const double G = 6.67430e-11;
+	// Calculating Gravitational Force
+	F = G * (m1 * m2) / pow(radius, 2);
+	// Displaying the calculated result
+	std::cout << "Gravitational Force = " << F << "N" << '\n';
+}
+// Main function which will execute 
+int main()
+{
+	// Declaring Variables
+	double m1;
+	double m2;
+	double radius;
+	double F;
+	// While loop to keep calculating until the user decides to quit
+	while (true)
+	{
+		int choice;
+		std::cout << "Enter 1 to calculate or -1 to quit: ";
+		std::cin >> choice;
+		if (choice == 1)
+		{
+			std::cout << "Enter mass 1 (kg): ";
+			std::cin >> m1;
+			std::cout << "Enter mass 2 (kg): ";
+			std::cin >> m2;
+			std::cout << "Enter radius between two masses (m): ";
+			std::cin >> radius;
+			// Calling inline function to calculate the Force
+			gravitationalForce(F, m1, m2, radius);
+		}
+		else
+		{
+			break;
+		}
+	}
+	return 0;
+}
+
+Task 4:
+
+#include <iostream>
+// Global variable for tax rate
+double taxRate = 0.08; // 8% tax rate
+
+double calculateFinalPrice(double price, int quantity, double taxRate, double discount) {
+
+	double total = (price * quantity) * (1 + taxRate) * (1 - discount); // Fixed Bug 1, Bug 2 and Bug 3
+	std::cout << "Debug:- Tax rate used: " << taxRate << std::endl; 
+		return total;
+}
+int main() {
+	double price = 50.0;
+	int quantity = 2;
+	double discount = 0.1; // Initialized discount fixed Bug 4
+	double expectedTotal = (price * quantity) * (1 + 0.08) * (1 - 0.1);
+	std::cout << "Expected Total: " << expectedTotal << '\n';
+	double result = calculateFinalPrice(price, quantity, taxRate, discount);
+	std::cout << "Total cost for " << quantity << " items at $" << price << ": $" << result << std::endl;
+	
+	// Test with different values
+	price = 100.0;
+	quantity = 1;
+	expectedTotal = (price * quantity) * (1 + 0.08) * (1 - 0.1);
+	std::cout << "Expected Total: " << expectedTotal << '\n';
+    result = calculateFinalPrice(price, quantity, taxRate, discount);
+    std::cout << "Total cost for " << quantity << " items at $" << price << ": $" << result << std::endl;
+	return 0;
+}
+
+
+
+
+
+
+
